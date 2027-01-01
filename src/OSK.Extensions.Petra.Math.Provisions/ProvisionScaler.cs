@@ -4,7 +4,7 @@ using OSK.Petra.Provisions.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-+
+
 namespace OSK.Extensions.Petra.Math.Provisions;
 
 /// <summary>
