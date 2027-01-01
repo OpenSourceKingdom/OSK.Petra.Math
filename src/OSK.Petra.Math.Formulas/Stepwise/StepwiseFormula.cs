@@ -12,8 +12,6 @@ public class StepwiseFormula : IFormula
 
     private readonly Step[] _steps;
 
-    private int _stepIndex = 0;
-
     #endregion
 
     #region Constructors
@@ -43,32 +41,15 @@ public class StepwiseFormula : IFormula
     /// <inheritdoc/>
     public double Calculate(double value)
     {
-        if (_steps is null || _steps.Length is 0)
+        for (var index = _steps.Length - 1; index >= 0; index--)
         {
-            return value;
-        }
-
-        var step = _steps[_stepIndex];
-        if (step.Value > value)
-        {
-            while (_stepIndex > 0 && _steps[_stepIndex - 1].Value >= value)
+            if (_steps[index].Value <= value)
             {
-                _stepIndex--;
-                step = _steps[_stepIndex];
-            }
-        }
-        else if (step.Value < value)
-        {
-            while (_stepIndex < _steps.Length - 1 && _steps[_stepIndex + 1].Value <= value)
-            {
-                _stepIndex++;
-                step = _steps[_stepIndex];
+                return _steps[index].Output;
             }
         }
 
-        return step.Value > value
-            ? value
-            : step.Output;
+        return value;
     }
 
     #endregion

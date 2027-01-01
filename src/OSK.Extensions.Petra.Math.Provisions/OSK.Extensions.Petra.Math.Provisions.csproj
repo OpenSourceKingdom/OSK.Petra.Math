@@ -22,7 +22,7 @@
 
 
 	<ItemGroup>
-		<PackageReference Include="OSK.Petra.Provisions" Version="0.3.0" />
+		<PackageReference Include="OSK.Petra.Provisions" Version="0.4.0" />
 	</ItemGroup>
 
 
