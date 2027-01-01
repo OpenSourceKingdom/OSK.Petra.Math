@@ -65,5 +65,24 @@ public class StepwiseFormulaTests
         }
     }
 
+    [Theory]
+    [InlineData(12, 2)]
+    [InlineData(10, 2)]
+    [InlineData(5, 1)]
+    [InlineData(0, 1)]
+    [InlineData(-1, -1)]
+    public void Calculate_LowerValueThanPreviousCall_ReturnsValueMeetingStepCriteria(double value, double expectedResult)
+    {
+        // Arrange
+        var calculator = new StepwiseFormula(new Step(0, 1), new Step(10, 2), new Step(25, 3));
+        calculator.Calculate(30);
+
+        // Act
+        var result = calculator.Calculate(value);
+
+        // Assert
+        Assert.Equal(expectedResult, result);
+    }
+
     #endregion
 }

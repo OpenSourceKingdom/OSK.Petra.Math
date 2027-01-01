@@ -1,0 +1,37 @@
+﻿<Project Sdk="Godot.NET.Sdk/4.4.0">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+
+		<Description>Provides the Godot integration for OSK.Petra.Math.Formulas, with resources to configure formulas such as polynomial, exponential, logarithmic and stepwise in the inspector</Description>
+		<PackageTags>OpenSourceKingdom, OpenSource, Petra, Game, Framework, Suite, Tool, Math, Calculator, Formula, Log, Polynomial, Step, Wise, Exponential, Power, Inflation, Configuration, Godot</PackageTags>
+		<Title>OSK.Petra.Godot.Math.Formulas</Title>
+		
+		<Authors>BlankDev117</Authors>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<RepositoryUrl>https://github.com/OpenSourceKingdom/OSK.Petra.Math</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+	<!-- Required Godot injection -->
+	<ItemGroup>
+		<Compile Update="**\*.cs" Pack="true" PackagePath="godot\%(RecursiveDir)%(Filename)%(Extension)" />
+		<None Include="..\OSK.Petra.Godot.targets" Pack="true" PackagePath="buildTransitive\$(MSBuildProjectName).targets" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="OSK.Petra.Godot.Framework.Build" Version="0.2.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\OSK.Petra.Math.Formulas\OSK.Petra.Math.Formulas.csproj" />
+	</ItemGroup>
+
+</Project>
